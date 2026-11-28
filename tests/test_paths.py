@@ -4,7 +4,8 @@ from app import paths
 
 
 def test_default_paths_are_under_app_root() -> None:
-    assert paths.app_root().name == "ocr"
+    # The checkout folder can have any name on a different machine.
+    assert (paths.app_root() / "main.py").is_file()
     assert (paths.app_root() / "app" / "config.py").is_file()
     assert paths.ocr_models_dir().parent == paths.models_dir()
     assert paths.translation_models_dir().parent == paths.models_dir()

@@ -26,7 +26,7 @@ winget install --id Python.Python.3.11 --scope user
 ## Setup (PC 1 — development machine)
 
 ```powershell
-cd C:\Gawazat\OMAR\projects\ocr
+cd C:\Path\To\newocr
 & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
@@ -55,6 +55,28 @@ This extracts the official `ar→en` Argos model into
 `models/translation/packages/ar_en`. The application never calls the Argos
 package index at runtime. Check it with
 `.\.venv\Scripts\python.exe tools/download_translation.py --verify-only`.
+
+## Clone on another device
+
+The repository contains **source only** (no venv, build output or models). On a
+new Windows PC with Python 3.11 installed:
+
+```powershell
+git clone https://github.com/jowardo930/newocr.git
+cd newocr
+& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe tools/download_models.py
+.\.venv\Scripts\python.exe tools/download_translation.py
+.\.venv\Scripts\python.exe main.py --verify-offline
+.\.venv\Scripts\python.exe main.py
+```
+
+The pip installs and the two model downloads need internet **once**. After
+that, everything runs offline. If the target machine has no Python at all,
+build the portable folder on the connected PC (`tools/build_portable.py`) and
+copy the whole `dist\QuickOCR` folder instead — see Stage 7.
 
 ## Run QuickOCR
 
