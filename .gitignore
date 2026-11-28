@@ -1,0 +1,47 @@
+# Generated / build artifacts
+.venv/
+venv/
+env/
+build/
+dist/
+*.spec.bak
+
+# Local models are downloaded by tools/download_models.py and
+# tools/download_translation.py (kept out of source control).
+models/
+
+# Private diagnostic images and other local data
+New folder (4)/
+data/
+uploads/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Runtime state (no screenshots, text or history in source control)
+*.log
+config.json
+history.json
+history.corrupt-*.json
+offline_check.txt
+*.db
+Thumbs.db
+Desktop.ini
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Secrets / local environment
+.env
+.env.*
+*.pem
+*.key

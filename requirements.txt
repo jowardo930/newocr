@@ -1,0 +1,17 @@
+# QuickOCR runtime dependencies (Python 3.11, Windows)
+# Versions are pinned so that a portable build is reproducible.
+PySide6==6.9.1
+
+# Screen capture and image handling
+mss==10.2.0
+numpy>=1.26,<2.4
+Pillow>=11,<12
+# paddleocr/paddlex requires this exact OpenCV build
+opencv-contrib-python==4.10.0.84
+
+# OCR (paddleocr 3.7 pulls paddlex[ocr-core] and paddlepaddle)
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+
+# Offline translation
+argostranslate==1.11.0
